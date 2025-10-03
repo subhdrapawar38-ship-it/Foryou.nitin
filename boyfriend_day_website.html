@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Boyfriend Day 💕</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 50px 20px;
+      font-size: 2.2em;
+      font-weight: bold;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff99cc, 0 0 30px #ff3399; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #ff66cc, 0 0 40px #ff0066; }
+    }
+    .note {
+      background: rgba(255, 255, 255, 0.1);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 600px;
+      font-size: 1.2em;
+    }
+    .note strong {
+      color: #fffacd;
+    }
+    button {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 1.1em;
+      background: #fff;
+      color: #ff1493;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #loveCount {
+      font-size: 1.3em;
+      margin: 20px 0;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    .gallery img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin: 10px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 1.1em;
+    }
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Happy Boyfriend Day, <strong>Nitin (my kuchupuchu)</strong> 💕</header>
+  <section class="note">
+    <p>My love,</p>
+    <p>You make my world brighter every day, and I am so grateful to have you in my life. 
+    No words can truly capture how much you mean to me, but I hope this little surprise brings a smile to your face.</p>
+    <p><em>Yours, Amisha ❤️</em></p>
+  </section>
+
+  <button onclick="showMessage()">Click for a Surprise 🎁</button>
+  <div id="loveCount">I love you 0 times 💗</div>
+  <button onclick="increaseLove()">Say I love you 💕</button>
+
+  <h2>Our Gallery 📸</h2>
+  <div class="gallery" id="gallery"></div>
+  <input type="file" accept="image/*" onchange="addImage(event)" />
+
+  <footer>Made with 💖 by Amisha for Nitin</footer>
+
+  <script>
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      heart.innerHTML = "💖";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 600);
+
+    // Surprise message
+    function showMessage() {
+      alert("Surprise! 💌 I love you forever, my kuchupuchu!");
+    }
+
+    // Love counter
+    let count = 0;
+    function increaseLove() {
+      count++;
+      document.getElementById("loveCount").innerText = "I love you " + count + " times 💗";
+    }
+
+    // Gallery upload
+    function addImage(event) {
+      const gallery = document.getElementById("gallery");
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        gallery.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
